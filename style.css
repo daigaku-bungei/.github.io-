@@ -1,0 +1,193 @@
+/* 変数定義：空色をベースに設定 */
+:root {
+    --color-sky: #87CEEB; /* 空色（メインカラー） */
+    --color-dark-blue: #0077B6; /* 空色より少し濃い青（アクセント/ホバー時） */
+    --color-text: #333333; /* テキストの色 */
+    --color-light-bg: #F8F8FF; /* 背景色（少しだけオフホワイト） */
+    --font-serif: 'Noto Serif JP', serif; /* 知的な明朝体フォント */
+    --max-width: 1000px; /* PC表示時のコンテンツ最大幅 */
+}
+
+/* 全体の設定とフォント */
+body {
+    font-family: var(--font-serif);
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    background-color: #FFFFFF; /* 背景は白 */
+    color: var(--color-text);
+}
+
+/* リンクの色設定 */
+a {
+    color: var(--color-dark-blue);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: var(--color-sky);
+}
+
+/* --- ヘッダー（ナビゲーション） --- */
+.header {
+    background-color: var(--color-sky);
+    padding: 15px 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.header-inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between; /* ロゴとメニューを両端に配置 */
+    align-items: center;
+}
+
+.site-logo {
+    margin: 0;
+    font-size: 1.8em;
+    color: #FFFFFF;
+    font-weight: 700;
+}
+
+.nav-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+}
+
+.nav-list li {
+    margin-left: 25px;
+}
+
+.nav-list a {
+    color: #FFFFFF;
+    font-weight: 400;
+    padding: 5px 0;
+    position: relative;
+}
+
+/* ホバー時の下線アニメーション */
+.nav-list a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #FFFFFF;
+    transition: width 0.3s;
+}
+
+.nav-list a:hover::after {
+    width: 100%;
+}
+
+/* --- メインビジュアル/ヒーローセクション --- */
+.hero-section {
+    background-color: var(--color-light-bg);
+    text-align: center;
+    padding: 80px 20px;
+    border-bottom: 2px solid var(--color-sky);
+}
+
+.hero-section h2 {
+    font-size: 2.5em;
+    color: var(--color-dark-blue);
+    margin-bottom: 10px;
+}
+
+.hero-section p {
+    font-size: 1.2em;
+    color: var(--color-text);
+}
+
+/* --- 各セクション共通スタイル --- */
+.section {
+    max-width: var(--max-width);
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.section-title {
+    font-size: 2em;
+    color: var(--color-dark-blue);
+    border-left: 5px solid var(--color-sky);
+    padding-left: 10px;
+    margin-bottom: 30px;
+}
+
+/* --- お知らせセクション --- */
+.news-list {
+    list-style: none;
+    padding: 0;
+}
+
+.news-list li {
+    display: flex;
+    padding: 10px 0;
+    border-bottom: 1px dashed #cccccc;
+}
+
+.news-list time {
+    margin-right: 20px;
+    min-width: 90px;
+    color: #666;
+}
+
+/* Coming Soonのスタイル */
+.coming-soon {
+    font-size: 2em;
+    font-weight: 700;
+    color: var(--color-sky);
+    text-align: center;
+    margin: 20px 0;
+}
+
+.edit-note {
+    font-size: 0.9em;
+    color: #999;
+    background-color: #f0f0f0;
+    padding: 10px;
+    border-radius: 5px;
+    margin-top: 20px;
+}
+
+/* --- フッター --- */
+.footer {
+    background-color: #333333;
+    color: #FFFFFF;
+    text-align: center;
+    padding: 15px 20px;
+    font-size: 0.9em;
+}
+
+/* --- レスポンシブ対応 (スマートフォン用) --- */
+@media (max-width: 768px) {
+    .header-inner {
+        flex-direction: column;
+    }
+
+    .nav {
+        margin-top: 15px;
+    }
+
+    .nav-list {
+        flex-wrap: wrap; /* スマホで項目が多すぎるときに折り返す */
+        justify-content: center;
+    }
+
+    .nav-list li {
+        margin: 5px 10px;
+    }
+
+    .hero-section {
+        padding: 50px 20px;
+    }
+
+    .hero-section h2 {
+        font-size: 2em;
+    }
+}
